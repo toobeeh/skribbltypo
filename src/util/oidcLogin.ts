@@ -5,7 +5,7 @@ export class OidcLogin {
   private readonly config = {
     issuer: "https://api.typo.rip/openid",
     redirectUri: "https://skribbl.io",
-    clientId: "7"
+    clientId: "1"
   };
 
   private async getOidcConfig(): Promise<Record<string, string>> {
