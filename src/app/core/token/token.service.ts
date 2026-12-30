@@ -20,6 +20,11 @@ export class TokenService {
   private async initToken() {
     let token = await typoRuntime.getToken();
 
+    /* a bug that occurred? */
+    if(token?.length === 0) {
+      token = null;
+    }
+
     // not logged in, start oauth exchange if code in url
     if(token === null){
       const oidc = new OidcLogin();
