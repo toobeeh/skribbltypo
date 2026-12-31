@@ -7,7 +7,9 @@ import {
   InventoryApi,
   type MemberDto,
   MembersApi,
-  type MemberWebhookDto, type SceneInventoryDto,
+  type MemberWebhookDto,
+  ResponseError,
+  type SceneInventoryDto,
   type SpriteInventoryDto,
   type SpriteSlotCountDto,
 } from "@/api";
@@ -87,8 +89,17 @@ export class MemberService {
     const promise = this._apiService.getApi(MembersApi).getAuthenticatedMember();
     promise.then(member => {
       this._member$.next(member);
-    }).catch(() => {
-      if(this._member$.value !== null) {
+    }).catch((e) => {
+      
+      if(e instanceof ResponseError) {
+        if(e.response.status === 401) {
+          this._logger.info("User token unauthorized, clearing member data");
+          this._tokenService.removeToken();
+          this._member$.next(null);
+        }
+      }
+      
+      else if(this._member$.value !== null) {
         this._member$.next(null);
       }
     });
